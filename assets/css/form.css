@@ -1,0 +1,427 @@
+/*
+ * Criz Forms front-end styles.
+ *
+ * - Inherits the theme: font, text color, and theme.json accent where available.
+ * - Three densities: inherit (default), compact, comfortable.
+ * - Every interactive target is at least 24x24px (WCAG 2.2 AA).
+ */
+
+.cz {
+	--cz-accent: var(--wp--preset--color--primary, var(--wp--preset--color--accent, #1d4ed8));
+	--cz-on-accent: var(--wp--preset--color--base, #fff);
+	--cz-error: #b3261e;
+	--cz-success: #146c2e;
+	--cz-border: rgba(127, 127, 127, 0.45);
+	--cz-border-hover: rgba(127, 127, 127, 0.7);
+	--cz-muted: rgba(100, 100, 100, 0.95);
+	--cz-field-bg: rgba(127, 127, 127, 0.04);
+	--cz-radius: 6px;
+	--cz-gap: 16px;
+	--cz-control-h: 42px;
+	--cz-font-size: 1rem;
+	--cz-label-size: 0.875em;
+
+	position: relative;
+	color: inherit;
+	font: inherit;
+	max-width: 100%;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+	.cz {
+		--cz-border: color-mix(in srgb, currentColor 24%, transparent);
+		--cz-border-hover: color-mix(in srgb, currentColor 42%, transparent);
+		--cz-muted: color-mix(in srgb, currentColor 64%, transparent);
+		--cz-field-bg: color-mix(in srgb, currentColor 3%, transparent);
+	}
+}
+
+.cz--compact {
+	--cz-gap: 12px;
+	--cz-control-h: 36px;
+	--cz-font-size: 0.9375rem;
+	--cz-label-size: 0.8125rem;
+	--cz-radius: 5px;
+}
+
+.cz--comfortable {
+	--cz-gap: 22px;
+	--cz-control-h: 48px;
+	--cz-font-size: 1.0625rem;
+	--cz-label-size: 0.9375rem;
+	--cz-radius: 8px;
+}
+
+.cz *,
+.cz *::before,
+.cz *::after {
+	box-sizing: border-box;
+}
+
+.cz-form {
+	margin: 0;
+}
+
+/* Layout: a 6-column grid so fields can sit full, half or third width. */
+.cz-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: var(--cz-gap) calc(var(--cz-gap) * 1.25);
+}
+
+.cz-w-full {
+	grid-column: span 6;
+}
+.cz-w-half {
+	grid-column: span 3;
+}
+.cz-w-third {
+	grid-column: span 2;
+}
+
+@media (max-width: 600px) {
+	.cz-w-half,
+	.cz-w-third {
+		grid-column: span 6;
+	}
+}
+
+.cz-field {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.cz-field[hidden],
+.cz [hidden] {
+	display: none !important;
+}
+
+.cz-label {
+	display: block;
+	float: none;
+	width: 100%;
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: var(--cz-label-size);
+	font-weight: 600;
+	line-height: 1.3;
+	color: inherit;
+}
+
+.cz-req {
+	margin-left: 2px;
+	color: var(--cz-error);
+}
+
+.cz-desc,
+.cz-hint {
+	margin: -2px 0 6px;
+	font-size: 0.8125em;
+	line-height: 1.4;
+	color: var(--cz-muted);
+}
+
+.cz-hint {
+	margin: 6px 0 0;
+}
+
+/* Controls */
+.cz .cz-input {
+	display: block;
+	width: 100%;
+	min-height: var(--cz-control-h);
+	margin: 0;
+	padding: 0 12px;
+	font: inherit;
+	font-size: var(--cz-font-size);
+	line-height: 1.4;
+	color: inherit;
+	background-color: var(--cz-field-bg);
+	border: 1px solid var(--cz-border);
+	border-radius: var(--cz-radius);
+	box-shadow: none;
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.cz .cz-input:hover {
+	border-color: var(--cz-border-hover);
+}
+
+.cz .cz-input:focus,
+.cz .cz-input:focus-visible {
+	outline: 2px solid var(--cz-accent);
+	outline-offset: 1px;
+	border-color: var(--cz-accent);
+}
+
+.cz .cz-input::placeholder {
+	color: var(--cz-muted);
+	opacity: 0.8;
+}
+
+.cz .cz-textarea {
+	min-height: calc(var(--cz-control-h) * 3);
+	padding: 10px 12px;
+	line-height: 1.5;
+	resize: vertical;
+}
+
+.cz .cz-select {
+	padding-right: 36px;
+	-webkit-appearance: none;
+	appearance: none;
+	background-image:
+		linear-gradient(45deg, transparent 50%, currentColor 50%),
+		linear-gradient(135deg, currentColor 50%, transparent 50%);
+	background-position:
+		calc(100% - 18px) 52%,
+		calc(100% - 13px) 52%;
+	background-size:
+		5px 5px,
+		5px 5px;
+	background-repeat: no-repeat;
+}
+
+.cz .cz-file {
+	height: auto;
+	padding: 6px;
+	font-size: 0.875em;
+}
+
+.cz .cz-input[aria-invalid='true'] {
+	border-color: var(--cz-error);
+}
+
+.cz .cz-input[aria-invalid='true']:focus {
+	outline-color: var(--cz-error);
+}
+
+/* Choices */
+.cz-options {
+	display: grid;
+	gap: 8px;
+}
+
+.cz-options--inline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+}
+
+.cz-option {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	min-height: 24px;
+	margin: 0;
+	font-size: var(--cz-font-size);
+	font-weight: 400;
+	line-height: 1.45;
+	cursor: pointer;
+}
+
+.cz .cz-check {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin: 2px 0 0;
+	accent-color: var(--cz-accent);
+	cursor: pointer;
+}
+
+.cz-consent span {
+	font-size: 0.9em;
+}
+
+.cz-consent a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+/* Errors */
+.cz-error {
+	margin: 6px 0 0;
+	font-size: 0.8125em;
+	line-height: 1.35;
+	color: var(--cz-error);
+}
+
+.cz-error:empty {
+	display: none;
+}
+
+.cz-notice {
+	margin: 0 0 var(--cz-gap);
+	padding: 10px 14px;
+	font-size: 0.9em;
+	line-height: 1.45;
+	border: 1px solid var(--cz-error);
+	border-left-width: 4px;
+	border-radius: var(--cz-radius);
+	background: rgba(179, 38, 30, 0.06);
+}
+
+.cz-notice:focus {
+	outline: 2px solid var(--cz-error);
+	outline-offset: 2px;
+}
+
+.cz-notice p {
+	margin: 0;
+	font-weight: 600;
+}
+
+.cz-notice ul {
+	margin: 6px 0 0 1.1em;
+	padding: 0;
+}
+
+.cz-notice a {
+	color: inherit;
+}
+
+/* Actions */
+.cz-captcha {
+	margin-top: var(--cz-gap);
+}
+
+.cz-captcha:empty {
+	display: none;
+}
+
+.cz-actions {
+	margin-top: calc(var(--cz-gap) * 1.25);
+}
+
+/* Zero-specificity base so a block theme's button styles win in "inherit" mode. */
+:where(.cz) :where(.cz-submit) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: var(--cz-control-h);
+	padding: 0 20px;
+	font: inherit;
+	font-size: var(--cz-font-size);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--cz-on-accent);
+	background: var(--cz-accent);
+	border: 0;
+	border-radius: var(--cz-radius);
+	cursor: pointer;
+}
+
+.cz--compact .cz-submit,
+.cz--comfortable .cz-submit {
+	min-height: var(--cz-control-h);
+	padding: 0 20px;
+	font-size: var(--cz-font-size);
+	color: var(--cz-on-accent);
+	background: var(--cz-accent);
+	border: 0;
+	border-radius: var(--cz-radius);
+}
+
+.cz-submit:hover {
+	filter: brightness(1.08);
+}
+
+.cz-submit:focus-visible {
+	outline: 2px solid var(--cz-accent);
+	outline-offset: 2px;
+}
+
+.cz-submit[aria-busy='true'] {
+	cursor: progress;
+	opacity: 0.85;
+}
+
+.cz-submit[aria-busy='true']::before {
+	content: '';
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: cz-spin 0.7s linear infinite;
+}
+
+@keyframes cz-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.cz-status {
+	margin-top: 10px;
+	font-size: 0.875em;
+	color: var(--cz-muted);
+}
+
+.cz-status:empty {
+	display: none;
+}
+
+.cz-success {
+	padding: 14px 18px;
+	line-height: 1.5;
+	border-left: 4px solid var(--cz-success);
+	border-radius: var(--cz-radius);
+	background: rgba(20, 108, 46, 0.07);
+}
+
+.cz-success:focus {
+	outline: 2px solid var(--cz-success);
+	outline-offset: 2px;
+}
+
+.cz-success > :first-child {
+	margin-top: 0;
+}
+.cz-success > :last-child {
+	margin-bottom: 0;
+}
+
+/* Honeypot: off-screen, never display:none (some bots skip hidden fields). */
+.cz-hp {
+	position: absolute !important;
+	left: -10000px !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cz .cz-input {
+		transition: none;
+	}
+	.cz-submit[aria-busy='true']::before {
+		animation-duration: 2s;
+	}
+}
+
+/* A form that isn't taking entries (not open yet, closed, or full). */
+.cz-closed {
+	padding: calc(var(--cz-gap) * 0.75) var(--cz-gap);
+	border: 1px solid var(--cz-border);
+	border-radius: var(--cz-radius);
+	font-size: var(--cz-font-size, 1rem);
+}
+.cz-form[hidden] {
+	display: none !important;
+}
+
+/* Admin-only note on a "Switch from Contact Form 7" preview. */
+.crizforms-cf7-preview {
+	margin: 0 0 0.75em;
+	padding: 0.5em 0.75em;
+	border-left: 3px solid #2271b1;
+	background: #f0f6fc;
+	color: #1d2327;
+	font-size: 0.875em;
+}
